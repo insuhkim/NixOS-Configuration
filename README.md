@@ -1,83 +1,67 @@
 # NixOS Configuration
 
-A modular, Flake-based NixOS and standalone Home Manager configuration.
+A modular, flake-based NixOS configuration for a Lenovo IdeaPad Slim 5, plus a
+Nix-on-Droid environment for Android/Termux.
 
-## Hosts
+## Configurations
 
-| Host | Hardware | Desktop Environment | Purpose |
-| --- | --- | --- | --- |
-| `alco5hol` | Lenovo IdeaPad Slim 5 | Mango WM / Noctalia | Laptop |
+| Name | Target | Description |
+| --- | --- | --- |
+| `alco5hol` | `x86_64-linux` | Lenovo IdeaPad Slim 5 running NixOS |
+| `default` | `aarch64-linux` | Nix-on-Droid environment with Home Manager |
 
 ## Structure
 
 ```text
 .
-├── flake.nix              # Flake entry point (NixOS & Home Manager outputs)
-├── flake.lock             # Pinned flake inputs
-├── hosts/
-│   ├── common.nix         # Shared system configuration across all hosts
-│   └── alco5hol/        # Host configuration for Lenovo IdeaPad Slim 5
-├── modules/
-│   ├── cli/               # Command-line tools, terminal utilities, shell
-│   ├── gui/               # GUI applications (Steam, WebCord, Readest, LocalSend)
-│   ├── system/            # System settings (audio, bluetooth, boot, fonts, power, tailscale)
-│   └── desktop/           # Desktop environments (KDE Plasma 6, Mango WM, Fcitx5)
-└── home/
-    ├── default.nix        # Standalone Home Manager entry point
-    ├── git.nix            # Git configuration and aliases
-    ├── mango/             # Mango WM configuration files
-    ├── plasma-manager.nix # KDE Plasma settings via plasma-manager
-    ├── terminal/          # Terminal setup (Kitty, Neovim)
-    ├── zed.nix            # Zed editor configuration
-    └── zen-browser.nix    # Zen Browser flake integration
+├── flake.nix
+├── flake.lock
+└── modules/
+    ├── hosts/alco5hol/     # Host configuration and hardware settings
+    ├── system/             # Core, hardware, networking, power, and services
+    ├── desktop/            # Mango, Noctalia, Fcitx5, and fonts
+    ├── gui/                # Desktop applications and related settings
+    ├── cli/                # Shell, development tools, and CLI applications
+    └── droid/              # Nix-on-Droid and its Home Manager configuration
 ```
+
+The flake uses `flake-parts` and `import-tree` to assemble modules. NixOS
+configuration is composed from reusable modules under `modules/`.
 
 ## Features
 
-- Modular Design: System modules are separated into CLI, GUI, Desktop, and System settings, controlled via a unified `base.*` option hierarchy.
-- Standalone Home Manager: User environment and dotfiles are managed independently from system rebuilds via `homeConfigurations`.
-- Desktops:
-  - KDE Plasma 6 on Wayland with SDDM and Plasma Manager integration.
-  - Mango WM dynamic tiling Wayland compositor paired with Noctalia shell and greeter.
-- Development & Shell: Bash enhanced with ble.sh, Starship prompt, Neovim, Zed, Kitty, and modern CLI utilities (`ripgrep`, `fd`, `yazi`, `btop`, `eza`, `zellij`).
-- Korean Input: Fcitx5 with Hangul support across desktop sessions.
+- Mango Wayland compositor with Noctalia shell and greeter.
+- Fcitx5 Korean input support.
+- Modular system settings for hardware, networking, power, and services.
+- CLI environment with Bash, ble.sh, Starship, Neovim, and modern utilities.
+- Desktop applications including Steam, Spotify, Zen Browser, LocalSend, and
+  Zed.
+- Nix-on-Droid environment with Termux packages and Home Manager-managed shell
+  configuration.
 
 ## Usage
 
-### System Rebuild
+Run commands from the repository root.
 
-Rebuild the system configuration:
+### NixOS
+
+Build and activate the `alco5hol` system:
 
 ```bash
 sudo nixos-rebuild switch --flake .#alco5hol
 ```
 
-### Home Manager
-
-Apply user configurations independently without rebuilding the whole system:
-
-```bash
-home-manager switch --flake .#insuhkim
-```
-
-Or target host-specific definition:
-
-```bash
-home-manager switch --flake .#insuhkim@alco5hol
-```
-
 ### Nix-on-Droid
 
-Build and activate the Android/Termux profile, including its Home Manager
-configuration:
+Build and activate the Android/Termux configuration:
 
 ```bash
 nix-on-droid switch --flake .#default
 ```
 
-### Flake Evaluation Check
+### Check flake outputs
 
-Verify that all NixOS and Home Manager outputs evaluate properly:
+Evaluate and check the flake:
 
 ```bash
 nix flake check
