@@ -3,10 +3,9 @@ _: {
     programs.bash = {
       enable = true;
       shellAliases = {
-        optimise = "nix-store --optimise -vv";
         zed = "zeditor";
-        ls = "eza --icons";
-        lt = "eza --icons --tree --level=2";
+        ls = "eza --icons=always";
+        lt = "eza --icons=always --tree --level=2";
         ff = "fastfetch";
         cat = "bat";
         cd = "z";

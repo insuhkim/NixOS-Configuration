@@ -1,5 +1,16 @@
 _: {
   flake.nixosModules.yazi = { pkgs, ... }: {
+    environment.systemPackages = with pkgs; [
+      ffmpeg
+      jq
+      poppler
+      fd
+      ripgrep
+      fzf
+      zoxide
+      resvg
+      imagemagick
+    ];
     programs.yazi = {
       enable = true;
       plugins = with pkgs.yaziPlugins; {
