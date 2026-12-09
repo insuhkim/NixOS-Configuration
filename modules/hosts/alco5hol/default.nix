@@ -1,10 +1,6 @@
-{ self, inputs, ... }:
-let
-  userName = "insuhkim";
-in
-{
+{ self, inputs, ... }: {
   flake.nixosConfigurations.alco5hol = inputs.nixpkgs.lib.nixosSystem {
-    specialArgs = { inherit inputs userName; };
+    specialArgs = { inherit inputs; };
     modules = with self.nixosModules; [
       gui
       cli-full
