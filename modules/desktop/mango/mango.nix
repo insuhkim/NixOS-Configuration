@@ -26,5 +26,14 @@ _: {
         enable = true;
         package = mangoPackage;
       };
+
+      # https://mangowm.github.io/docs/wm/configuration/xdg-portals
+      environment.systemPackages = with pkgs; [
+        pipewire
+        xdg-desktop-portal-wlr
+        rofi
+
+        gnome-keyring
+      ];
     };
 }

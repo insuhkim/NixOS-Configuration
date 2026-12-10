@@ -1,15 +1,37 @@
 # Outputs Configuration
-# Configure your monitors here or in the DMS "Displays" settings.
 # https://mangowm.github.io/docs/configuration/monitors
-# Run `wlr-randr` to get your monitors information.
-# You will have to remove "#" and edit it for it to take effect.
 
-# [[rule.monitor_rule]]
-# name = "DP-1"
-# width = 2560
-# height = 1440
-# refresh = 179.999
-# x = 0
-# y = 0
-# rr = 0
-# vrr = 1
+# Laptop
+[[rule.monitor_rule]]
+make = "Lenovo Group Limited"
+model = "0x9022"
+width = 1920
+height = 1080
+refresh = 60
+x = 1920
+y = 1480
+scale = 1
+rr = 0
+
+# WDX Main Monitor
+[[rule.monitor_rule]]
+make = "WDX"
+model = "27QLX144M"
+width = 2560
+height = 1440
+refresh = 60
+x = 3840
+y = 0
+scale = 1
+rr = 1
+
+# Innovent Portrait Monitor
+[[rule.monitor_rule]]
+name = "^HDMI-A-1$"
+width = 1920
+height = 1080
+refresh = 60
+x = 0
+y = 1480
+scale = 1
+rr = 0

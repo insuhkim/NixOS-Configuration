@@ -8,6 +8,7 @@ order = [ "top_bar", "left_bar" ]
     end = []
     position = "left"
     scale = 1.15
+    shadow = false
     start = []
     thickness = 35
 
@@ -39,6 +40,7 @@ order = [ "top_bar", "left_bar" ]
     ]
     reserve_space = false
     scale = 1.4
+    shadow = false
     smart_auto_hide = true
     start = [ "group:g1", "weather" ]
     thickness = 50
@@ -87,8 +89,9 @@ connection_notifications = true
 active_monitor_only = true
 enabled = true
 launcher_position = "end"
-position = "right"
+position = "bottom"
 reserve_space = false
+shadow = false
 show_dots = true
 smart_auto_hide = true
 
