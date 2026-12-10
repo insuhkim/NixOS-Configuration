@@ -15,7 +15,8 @@
         ferdium
         readest
         obsidian
-        zed-editor-fhs
+        zed-editor
+        vscode
       ];
 
       programs.localsend = {
