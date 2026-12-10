@@ -16,10 +16,8 @@
 
     environment.systemPackages = with pkgs; [
       neovim
-      dust btop delta eza fastfetch fd fzf gh ripgrep tealdeer zellij
+      dust btop delta eza fastfetch fd fzf gh ripgrep tealdeer zellij ouch
       nixd nixfmt nix-output-monitor nh nix-tree nix-fast-build devenv
-      antigravity-cli github-copilot-cli
-      tuxedo scc peaclock wiper
     ];
   };
 }
