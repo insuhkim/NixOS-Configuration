@@ -7,7 +7,7 @@ in
     specialArgs = { inherit inputs userName; };
     modules = with self.nixosModules; [
       gui
-      cli
+      cli-full
       desktop
       systems
       alco5hol-configuration
