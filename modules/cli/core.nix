@@ -1,23 +1,21 @@
 { self, ... }: {
-  flake.nixosModules.cli-core = { pkgs, inputs, ... }: {
+  flake.nixosModules.cli-core = { pkgs, ... }: {
     imports = with self.nixosModules; [
       bash
       git
       jujutsu
       starship
       yazi
-      inputs.nix-index-database.nixosModules.default
+      nixtools
     ];
-    programs.nix-index-database.comma.enable = true;
 
     programs.zoxide.enable = true;
     programs.bat.enable = true;
     programs.lazygit.enable = true;
+    programs.neovim.enable = true;
 
     environment.systemPackages = with pkgs; [
-      neovim
       dust btop delta eza fastfetch fd fzf gh ripgrep tealdeer zellij ouch
-      nixd nixfmt nix-output-monitor nh nix-tree nix-fast-build devenv
     ];
   };
 }
