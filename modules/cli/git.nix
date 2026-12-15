@@ -1,7 +1,9 @@
-{ ... }:
 {
   flake.nixosModules.git = { inputs, pkgs, ... }: {
+    programs.lazygit.enable = true;
+
     environment.systemPackages = [
+      pkgs.gh
       (inputs.nix-wrapper-modules.wrappers.git.wrap {
         inherit pkgs;
         settings = {

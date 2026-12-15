@@ -11,11 +11,10 @@
 
     programs.zoxide.enable = true;
     programs.bat.enable = true;
-    programs.lazygit.enable = true;
     programs.neovim.enable = true;
 
     environment.systemPackages = with pkgs; [
-      dust btop delta eza fastfetch fd fzf gh ripgrep tealdeer zellij ouch
+      dust btop delta eza fastfetch fd fzf ripgrep tealdeer zellij ouch
     ];
   };
 }

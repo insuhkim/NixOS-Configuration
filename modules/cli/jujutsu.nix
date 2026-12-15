@@ -1,7 +1,7 @@
-{ ... }:
 {
   flake.nixosModules.jujutsu = { inputs, pkgs, ... }: {
     environment.systemPackages = [
+      pkgs.jjui
       (inputs.nix-wrapper-modules.wrappers.jujutsu.wrap {
         inherit pkgs;
         settings = {
