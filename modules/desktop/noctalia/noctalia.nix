@@ -4,6 +4,7 @@ _: {
       inputs,
       pkgs,
       lib,
+      config,
       ...
     }:
     let
@@ -44,7 +45,7 @@ _: {
 
       services.displayManager.noctalia-greeter = {
         enable = true;
-        passwordlessSyncUsers = [ "insuhkim" ];
+        passwordlessSyncUsers = [ config.my.username ];
         settings = {
           cursor.size = 36;
           keyboard.layout = "us";

@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.git = { inputs, pkgs, ... }: {
+  flake.nixosModules.git = { inputs, config, pkgs, ... }: {
     programs.lazygit.enable = true;
 
     environment.systemPackages = [
@@ -8,8 +8,8 @@
         inherit pkgs;
         settings = {
           user = {
-            name = "insuhkim";
-            email = "insuhkim@naver.com";
+            name = config.my.username;
+            email = config.my.email;
           };
 
           init.defaultBranch = "main";
