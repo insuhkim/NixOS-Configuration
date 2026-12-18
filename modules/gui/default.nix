@@ -16,6 +16,8 @@
         obsidian
         zed-editor
         vscode
+        zathura
+        imv
       ];
 
       programs.localsend = {
