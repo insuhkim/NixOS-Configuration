@@ -32,8 +32,6 @@ _: {
         pipewire
         xdg-desktop-portal-wlr
         rofi
-
-        gnome-keyring
       ];
     };
 }
