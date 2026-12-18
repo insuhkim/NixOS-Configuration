@@ -1,4 +1,4 @@
-{pkgs, lib, ...} :
+{ pkgs, lib, ... }:
 {
   home.packages = with pkgs; [ blesh ];
 
@@ -9,6 +9,8 @@
       (lib.mkBefore ''
         [[ $- == *i* ]] && source "$(blesh-share)"/ble.sh --attach=none
       '')
+
+      builtins.readFile ./.bashrc
 
       (lib.mkAfter ''
         [[ ! ''${BLE_VERSION-} ]] || ble-attach
