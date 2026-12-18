@@ -21,9 +21,7 @@
       };
 
       build.activation.generateTermuxProperties = ''
-        $DRY_RUN_CMD mkdir -p "$HOME/.termux"
-        $DRY_RUN_CMD rm -f "$HOME/.termux.properties"
-        $DRY_RUN_CMD cp ${./termux.properties} "$HOME/.termux/termux.properties"
+        $DRY_RUN_CMD install -D -m 644 ${./termux.properties} "$HOME/.termux/termux.properties"
       '';
     };
 }
